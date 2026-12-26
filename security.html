@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#F8F8F8">
+  <title>Security | BurkaDeveloper</title>
+  <meta name="description" content="Zero-retention architecture, encryption, honest compliance roadmap, and responsible disclosure.">
+  <link rel="canonical" href="https://www.burkadeveloper.tech/security.html">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a href="index.html" class="brand" aria-label="BurkaDeveloper home">BD<span class="brand__dot">.</span></a>
+      <div class="topbar__actions">
+        <a href="index.html" class="topbar__link">Home</a>
+        <a href="docs.html" class="topbar__link">Docs</a>
+        <a href="security.html" class="topbar__link" aria-current="page">Security</a>
+        <button type="button" class="pill-btn" data-open-beta data-tier="Enterprise VPC">Enterprise</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="page-hero">
+      <div class="container">
+        <span class="sticker sticker--mint">Trust</span>
+        <h1 class="page-hero__title">Security</h1>
+        <p class="page-hero__lead">Local-first tokenization, zero retention, and responsible disclosure.</p>
+      </div>
+    </section>
+
+    <div class="container doc-layout">
+      <nav class="doc-toc" aria-label="Security sections">
+        <a href="#principles">Principles</a>
+        <a href="#encryption">Encryption</a>
+        <a href="#compliance">Compliance</a>
+        <a href="#disclosure">Disclosure</a>
+      </nav>
+      <article class="prose">
+        <h2 id="principles">Core Principles</h2>
+        <ul>
+          <li><strong>Local Token Vault:</strong> Secrets and PII never leave the workstation or customer VPC.</li>
+          <li><strong>Zero Retention:</strong> Ephemeral maps expire on completion; audit logs keep metadata only.</li>
+          <li><strong>No Cross-Tenant Training:</strong> Customer code never trains shared or third-party models.</li>
+        </ul>
+
+        <h2 id="encryption">Encryption &amp; Isolation</h2>
+        <ul>
+          <li>TLS 1.3 in transit; AES-256 at rest on AWS RDS and S3.</li>
+          <li>Customer VPC isolation via NVIDIA NIM and TensorRT-LLM microservices.</li>
+        </ul>
+
+        <h2 id="compliance">Compliance Roadmap</h2>
+        <div class="callout"><strong>Status:</strong> Designed for SOC 2 Type II, HIPAA, and PCI-DSS workflows. Formal third-party audits are scheduled ahead of GA.</div>
+
+        <h2 id="disclosure">Responsible Disclosure</h2>
+        <p>Report security issues privately to <a href="mailto:security@burkadeveloper.tech">security@burkadeveloper.tech</a>.</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__bottom" style="padding-block-start:0;">
+        <nav aria-label="Footer"><ul class="footer__links"><li><a href="index.html">Home</a></li><li><a href="docs.html">Docs</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li></ul></nav>
+        <span>&copy; 2026 BurkaDeveloper</span>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="betaDialog" class="modal" closedby="any" aria-labelledby="betaDialogTitle">
+    <div class="modal__head"><div><span class="sticker sticker--yellow">Private Beta</span><h1 id="betaDialogTitle" class="modal__title" style="margin-block-start:0.4rem;">Request Access</h1></div><form method="dialog"><button type="submit" class="modal__close" aria-label="Close dialog">&times;</button></form></div>
+    <div class="modal__body">
+      <form class="panel-form" data-beta-form novalidate>
+        <div class="field-honeypot" aria-hidden="true"><label for="mW">Website</label><input id="mW" name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="field"><label for="mN">Full name *</label><input id="mN" name="name" required autofocus autocomplete="name" data-error="mNE"><div id="mNE" class="error-msg">Error: Enter your full name.</div></div>
+        <div class="field"><label for="mE">Work email *</label><input id="mE" name="email" type="email" required autocomplete="email" data-error="mEE"><div id="mEE" class="error-msg">Error: Enter a valid email address.</div></div>
+        <div class="field"><label for="modalTier">Plan</label><select id="modalTier" name="tier"><option value="Solo">Solo</option><option value="Team">Team</option><option value="Enterprise VPC" selected>Enterprise VPC</option></select></div>
+        <button type="submit" class="pill-btn">Submit Request</button>
+        <div class="form-status" role="status" hidden></div>
+      </form>
+    </div>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

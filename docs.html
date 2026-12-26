@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#F8F8F8">
+  <title>Docs | BurkaDeveloper</title>
+  <meta name="description" content="Quickstart config, OpenAI-compatible gateway integration, and AWS/NVIDIA VPC deployment reference.">
+  <link rel="canonical" href="https://www.burkadeveloper.tech/docs.html">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a href="index.html" class="brand" aria-label="BurkaDeveloper home">BD<span class="brand__dot">.</span></a>
+      <div class="topbar__actions">
+        <a href="index.html" class="topbar__link">Home</a>
+        <a href="docs.html" class="topbar__link" aria-current="page">Docs</a>
+        <a href="security.html" class="topbar__link">Security</a>
+        <button type="button" class="pill-btn" data-open-beta data-tier="Team">Join Beta</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="page-hero">
+      <div class="container">
+        <span class="sticker sticker--lime">Docs &middot; Beta</span>
+        <h1 class="page-hero__title">Quickstart</h1>
+        <p class="page-hero__lead">Minimal config to veil prompts and route to private GPUs.</p>
+      </div>
+    </section>
+
+    <div class="container doc-layout">
+      <nav class="doc-toc" aria-label="Documentation sections">
+        <a href="#policy">1. .veilrc.json</a>
+        <a href="#gateway">2. Gateway Client</a>
+        <a href="#annotations">3. Annotations</a>
+        <a href="#aws">4. AWS &amp; NVIDIA</a>
+      </nav>
+
+      <article class="prose">
+        <div class="callout"><strong>Private Beta:</strong> Live gateway tokens are issued to approved design partners.</div>
+
+        <h2 id="policy">1. Policy Config (<code>.veilrc.json</code>)</h2>
+        <figure class="code-fig">
+          <figcaption><span id="c-veil">.veilrc.json</span><button type="button" class="pill-btn pill-btn--lime pill-btn--sm" data-copy-target="code-veil">Copy</button></figcaption>
+          <pre role="region" aria-labelledby="c-veil" tabindex="0"><code id="code-veil">{
+  "version": 1,
+  "mode": "strict-enterprise",
+  "rules": { "secrets": true, "pii": true, "annotatedLogic": true },
+  "routing": { "defaultTarget": "private-gpu-vpc", "allowExternalCleared": false },
+  "audit": { "logMetadataOnly": true, "storePlaintext": false }
+}</code></pre>
+        </figure>
+
+        <h2 id="gateway">2. Gateway Client</h2>
+        <figure class="code-fig">
+          <figcaption><span id="c-gw">client.ts</span><button type="button" class="pill-btn pill-btn--lime pill-btn--sm" data-copy-target="code-gw">Copy</button></figcaption>
+          <pre role="region" aria-labelledby="c-gw" tabindex="0"><code id="code-gw">import OpenAI from "openai";
+
+const client = new OpenAI({
+  baseURL: process.env.BURKA_GATEWAY_URL,
+  apiKey: process.env.BURKA_API_KEY
+});</code></pre>
+        </figure>
+
+        <h2 id="annotations">3. Inline Logic Annotations</h2>
+        <figure class="code-fig">
+          <figcaption><span id="c-ann">pricing.ts</span><button type="button" class="pill-btn pill-btn--lime pill-btn--sm" data-copy-target="code-ann">Copy</button></figcaption>
+          <pre role="region" aria-labelledby="c-ann" tabindex="0"><code id="code-ann">// @veil-logic: proprietary underwriting factor
+const RISK_MULTIPLIER = 0.0184;</code></pre>
+        </figure>
+
+        <h2 id="aws">4. AWS &amp; NVIDIA Reference Stack</h2>
+        <ul>
+          <li><strong>NVIDIA NeMo &amp; TensorRT-LLM:</strong> Fine-tuning and optimized serving packaged as NVIDIA NIM microservices.</li>
+          <li><strong>Amazon EC2 G5/G6 &amp; SageMaker:</strong> Dedicated GPU training and inference.</li>
+          <li><strong>Amazon ECS (Fargate):</strong> Low-latency code-veiling proxy.</li>
+          <li><strong>Amazon S3, RDS &amp; Bedrock:</strong> Anonymized eval sets, metadata audit logs, and optional cleared routing.</li>
+        </ul>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__bottom" style="padding-block-start:0;">
+        <nav aria-label="Footer"><ul class="footer__links"><li><a href="index.html">Home</a></li><li><a href="security.html">Security</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li></ul></nav>
+        <span>&copy; 2026 BurkaDeveloper</span>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="betaDialog" class="modal" closedby="any" aria-labelledby="betaDialogTitle">
+    <div class="modal__head"><div><span class="sticker sticker--yellow">Private Beta</span><h1 id="betaDialogTitle" class="modal__title" style="margin-block-start:0.4rem;">Request Access</h1></div><form method="dialog"><button type="submit" class="modal__close" aria-label="Close dialog">&times;</button></form></div>
+    <div class="modal__body">
+      <form class="panel-form" data-beta-form novalidate>
+        <div class="field-honeypot" aria-hidden="true"><label for="mW">Website</label><input id="mW" name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="field"><label for="mN">Full name *</label><input id="mN" name="name" required autofocus autocomplete="name" data-error="mNE"><div id="mNE" class="error-msg">Error: Enter your full name.</div></div>
+        <div class="field"><label for="mE">Work email *</label><input id="mE" name="email" type="email" required autocomplete="email" data-error="mEE"><div id="mEE" class="error-msg">Error: Enter a valid email address.</div></div>
+        <div class="field"><label for="modalTier">Plan</label><select id="modalTier" name="tier"><option value="Solo">Solo</option><option value="Team" selected>Team</option><option value="Enterprise VPC">Enterprise VPC</option></select></div>
+        <button type="submit" class="pill-btn">Submit Request</button>
+        <div class="form-status" role="status" hidden></div>
+      </form>
+    </div>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
